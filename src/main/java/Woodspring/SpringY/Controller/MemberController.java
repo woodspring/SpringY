@@ -3,11 +3,14 @@ package Woodspring.SpringY.Controller;
 
 import Woodspring.SpringY.Entity.Member;
 import Woodspring.SpringY.Service.MemberService;
+import Woodspring.SpringY.Test.TestString;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.concurrent.locks.ReentrantLock;
 
 @RestController
 @RequestMapping("/SpringY/Member")
@@ -41,4 +44,18 @@ public class MemberController {
       aMember = memSrv.modifyMember( aMember);
       return aMember;
     }
+
+    @Autowired
+    private TestString tString;
+    @GetMapping("/string")
+    public List<String> TestStringReverse() {
+
+        String[] fruits = {"Apple", "Banana", "Cherry"};
+        logger.info("in COntroler: fruits:" + fruits);
+        List<String>  fList = tString.testStringArray(fruits);
+        logger.info("in COntroler: result: fruits:" + fList);
+        return fList;
+
+    }
+
 }
